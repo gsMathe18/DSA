@@ -157,7 +157,18 @@ public class Recursion {
         // return totalways;
 
         return friendsPair(n-1) + (n-1) * friendsPair(n-2);
+    }
 
+    public static void binaryone(int n, int last, String str){
+        if(n == 0){
+            System.out.println(str);
+            return;
+        }
+
+        binaryone(n-1, 0, str + "0");
+        if(last == 0){
+            binaryone(n-1, 1, str + "1");
+        }
 
     }
     public static void main (String args[]){
@@ -177,7 +188,8 @@ public class Recursion {
         // String str = "appnacollege";
         // removeDuplicate(str, 0, new StringBuilder(" "), new boolean[26]);
 
-        System.out.println(friendsPair(3));
+        // System.out.println(friendsPair(3));
+        binaryone(3, 0, "");
 
 
     }
